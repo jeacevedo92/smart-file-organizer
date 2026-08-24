@@ -1,0 +1,59 @@
+# All paths below are fictitious. Copy this file to config.yaml and customize it.
+sources:
+  - "/Volumes/ExternalDrive/Unsorted"
+  - "/Users/example/Documents"
+
+destination: "/Volumes/ExternalDrive/Organized"
+database: ".smart-file-organizer/organizer.db"
+reports_directory: ".smart-file-organizer/reports"
+confidence_threshold: 0.90
+hash_chunk_size_mb: 8
+# Commit scan progress periodically. Ctrl+C also commits the active batch.
+database_commit_interval: 100
+
+exclude:
+  # Exact directory paths are pruned before their contents are enumerated.
+  directories:
+    - "/Volumes/ExternalDrive/Backups"
+    - "/Volumes/ExternalDrive/Movies"
+  directory_names:
+    - "$RECYCLE.BIN"
+    - "System Volume Information"
+    - ".smart-file-organizer"
+    - ".git"
+    - "node_modules"
+    - ".venv"
+    - "venv"
+    - "__pycache__"
+    - ".Trashes"
+    - ".Spotlight-V100"
+    - ".fseventsd"
+  extensions:
+    - ".iso"
+  # When false, duplicate detection skips candidate files above max_hash_size_mb.
+  calculate_hash_larger_than_mb: false
+  max_hash_size_mb: 10240
+
+# Optional keyword rules extend the built-in rules.
+# rules:
+#   02_ESTUDIO_Y_FORMACION:
+#     AWS: [aws, amazon web services, saa-c03]
+
+# Optional source-folder context rules extend, rather than replace, built-in contexts.
+# A matching ancestor directory is a strong signal for DOCUMENT and BOOK file types.
+# source_context_rules:
+#   11_LIBROS_Y_BIBLIOTECA: [reading, lecturas]
+
+# Optional strong semantic phrases for personal documents. These extend built-in rules.
+# The key is a path below 01_DOCUMENTOS_PERSONALES.
+# personal_document_rules:
+#   08_TRAMITES: [apostilla, solicitud de visa]
+
+# Internal reorganization is intentionally a CLI-only safety switch. Scan a source beneath
+# destination, then pass --internal-reorganize when creating that specific plan.
+
+# Exact-duplicate cleanup is also CLI-only and always requires a separately persisted plan.
+# Dry-run is the default; no configuration key enables automatic deletion.
+
+# Post-reorganization consolidation is CLI-only. Generate/review a consolidation plan first;
+# no configuration key enables automatic moves, file deletion, or directory removal.
